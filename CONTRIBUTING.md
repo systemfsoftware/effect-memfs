@@ -6,7 +6,7 @@ This guide is intended for developers modifying the source code of systemfsoftwa
 
 - A supported system: the flake builds only on `x86_64-linux` and `aarch64-linux`; the setup below fails on macOS and BSD.
 - Nix with flakes
-- Node.js 24
+- Node.js 26
 - pnpm 12.9.0
 
 ## Setup and Workflow
