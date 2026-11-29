@@ -137,7 +137,7 @@ const refusals: ReadonlyArray<Refusal> = [
     outcome: 'nothing there',
     reason: 'NotFound',
     method: 'open',
-    attempt: (fs) => Effect.scoped(Effect.asVoid(fs.open(missing))),
+    attempt: (fs) => fs.open(missing).pipe(Effect.asVoid, Effect.scoped),
   },
   {
     request: 'create a folder that already exists',

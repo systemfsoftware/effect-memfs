@@ -75,7 +75,7 @@ const refusalOf = (error: PlatformError.PlatformError): FileHandleResponse =>
 const runFileCommand = (command: FileHandleCommand): Effect.Effect<FileHandleResponse, never, OpenNote> =>
   Effect.flatMap(
     OpenNote,
-    (file) => applied(file, command).pipe(Effect.catch((error) => Effect.succeed(refusalOf(error)))),
+    (file) => applied(file, command).pipe(Effect.catch((error) => error.pipe(refusalOf, Effect.succeed))),
   )
 
 const openNote: Layer.Layer<OpenNote> = Layer.effect(

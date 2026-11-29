@@ -453,7 +453,7 @@ export const fileSystem = (self: MemoryFileSystem): FileSystem.FileSystem => {
         ),
         Effect.flatMap(OpenFile.make),
       ),
-      (file) => Effect.orDie(OpenFile.close(file)),
+      (file) => file.pipe(OpenFile.close, Effect.orDie),
     ).pipe(
       Effect.map((file) => OpenFile.file(file, OpenFile.stat(file).pipe(Effect.flatMap(infoFrom('stat record'))))),
     )

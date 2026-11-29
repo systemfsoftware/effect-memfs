@@ -231,7 +231,8 @@ export const seek: {
 } = dual(
   3,
   (self: OpenFile, offset: bigint, from: FileSystem.SeekMode): Effect.Effect<bigint, Error.PlatformError> =>
-    Ref.get(cursorOf(self)).pipe(
+    cursorOf(self).pipe(
+      Ref.get,
       Effect.flatMap((position) => Effect.fromResult(planSeekPosition(position, offset, from))),
       Effect.mapError(seekRefusal),
       Effect.flatMap((position) => positioned(self, position)),
@@ -253,7 +254,8 @@ export const read: {
 } = dual(
   2,
   (self: OpenFile, buffer: Uint8Array): Effect.Effect<number, Error.PlatformError> =>
-    Ref.get(cursorOf(self)).pipe(
+    cursorOf(self).pipe(
+      Ref.get,
       Effect.flatMap((position) =>
         Effect.tryPromise({
           try: () => driverSlotOf(self).read(buffer, 0, buffer.length, Number(position)),
@@ -280,7 +282,8 @@ export const readAlloc: {
   (self: OpenFile, size: number): Effect.Effect<Option.Option<Uint8Array>, Error.PlatformError> =>
     Effect.suspend(() => {
       const buf = new Uint8Array(size)
-      return Ref.get(cursorOf(self)).pipe(
+      return cursorOf(self).pipe(
+        Ref.get,
         Effect.flatMap((position) =>
           Effect.tryPromise({
             try: () => driverSlotOf(self).read(buf, 0, size, Number(position)),
@@ -303,7 +306,8 @@ export const write: {
 } = dual(
   2,
   (self: OpenFile, buffer: Uint8Array): Effect.Effect<number, Error.PlatformError> =>
-    Ref.get(cursorOf(self)).pipe(
+    cursorOf(self).pipe(
+      Ref.get,
       Effect.flatMap((position) =>
         Effect.tryPromise({
           try: () => driverSlotOf(self).write(buffer, 0, buffer.length, Number(position)),
@@ -325,7 +329,8 @@ const pendingAfter = (decision: WriteAllChunkDecision, pending: Uint8Array): Uin
   pending.subarray(writtenOf(decision, pending.length))
 
 const writeChunk = (self: OpenFile, pending: Uint8Array): Effect.Effect<WriteAllChunkDecision, Error.PlatformError> =>
-  Ref.get(cursorOf(self)).pipe(
+  cursorOf(self).pipe(
+    Ref.get,
     Effect.flatMap((position) =>
       Effect.tryPromise({
         try: () => driverSlotOf(self).write(pending, 0, pending.length, Number(position)),
@@ -468,7 +473,7 @@ if (import.meta.vitest !== void 0) {
     (subject, [size]) =>
       Effect.flatMap(subject(stalledDriver), (file) =>
         Effect.map(
-          Effect.all([Effect.flip(writeAll(file, new Uint8Array(size))), Effect.flip(stat(file))]),
+          Effect.all([Effect.flip(writeAll(file, new Uint8Array(size))), file.pipe(stat, Effect.flip)]),
           ([written, described]) =>
             Predicate.isTagged(written.reason, 'WriteZero') && described.reason.method === 'stat',
         )),

@@ -51,7 +51,7 @@ const watchSeeingALetterLand: Effect.Effect<
         Effect.andThen(
           Effect.flatMap(Effect.service(FileSystem.FileSystem), (fs) =>
             fs.writeFileString('/inbox/letter.txt', 'second')),
-          Effect.asVoid(Stream.runHead(events)),
+          events.pipe(Stream.runHead, Effect.asVoid),
         ),
     ),
 )

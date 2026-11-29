@@ -138,7 +138,7 @@ Feature('Being told when a watched folder or letter changes')
             Effect.gen(function*() {
               const fs = yield* filesystem
               yield* fs.makeDirectory('/inbox', { recursive: true })
-              const helper = yield* Effect.forkScoped(Stream.runHead(fs.watch('/inbox')))
+              const helper = yield* Effect.forkScoped(fs.watch('/inbox').pipe(Stream.runHead))
               yield* untilListedAsWatched('/inbox')
               return helper
             }),
