@@ -10,7 +10,7 @@
     core.url = "github:systemfsoftware/systemfsoftware/06ffbc5d0e96421d0745f81477fd6eaa815798e2";
     nixpkgs.follows = "core/nixpkgs";
     pnpm-release-management.url = "github:systemfsoftware/pnpm-release-management/3da32f4fa6f01af0a9a0cdab5cc8eb5d134b2de3";
-    dprint.url = "github:systemfsoftware/dprint";
+    dprint.url = "github:systemfsoftware/dprint/3dac8fdad07a5d9acee28d0ddc50502e1a275cff";
   };
 
   outputs = { self, nixpkgs, core, pnpm-release-management, dprint }:
