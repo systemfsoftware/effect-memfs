@@ -197,7 +197,12 @@ const writeFileArgsOf = (
   return withWriteFileMode(writeFileBaseArgs(options.flag), options.mode)
 }
 
-const globOptionsOf = (cwd: string, options?: GlobOptions): GlobOptions => ({ ...options, root: options?.root ?? cwd })
+const globRootOf = (cwd: string, root: string | undefined): string => root ?? cwd
+
+const globOptionsOf = (cwd: string, options?: GlobOptions): GlobOptions => ({
+  ...options,
+  root: globRootOf(cwd, options?.root),
+})
 
 const truncateLengthOf = (length?: number): number => length ?? 0
 
