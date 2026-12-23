@@ -15,10 +15,10 @@ permissions:
 
 jobs:
   checks:
-    uses: systemfsoftware/systemfsoftware/.github/workflows/reusable-ci.yml@2d696dc8dca6bdfe13d0f1ff604cbd497dc3672a
+    uses: systemfsoftware/systemfsoftware/.github/workflows/reusable-ci.yml@f441c5cbf5757f87c2b54ab6c0f39c7471d9ad14
     with:
       commitlint: true
-      changeset: false
+      changeset: true
       fast: |
         s=0; dprint check || s=1
         export TURBO_SCM_BASE="$BASE" TURBO_SCM_HEAD="$HEAD"
