@@ -36,7 +36,6 @@ const REASON_BY_CODE: Readonly<Record<string, Error.SystemErrorTag>> = {
   ELOOP: 'BadResource',
   ENOENT: 'NotFound',
   ENOTDIR: 'BadResource',
-  EINVAL: 'InvalidData',
   EPERM: 'PermissionDenied',
   ENOTEMPTY: 'BadResource',
   EBADF: 'BadResource',

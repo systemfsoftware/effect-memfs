@@ -81,10 +81,7 @@ interface WriteFileOptions {
   readonly mode?: number | undefined
 }
 
-interface GlobOptions {
-  readonly root?: string | undefined
-  readonly exclude?: ReadonlyArray<string> | undefined
-}
+type GlobOptions = NonNullable<Parameters<FileSystem.FileSystem['glob']>[1]>
 
 interface TempOptions {
   readonly directory?: string | undefined
@@ -200,14 +197,7 @@ const writeFileArgsOf = (
   return withWriteFileMode(writeFileBaseArgs(options.flag), options.mode)
 }
 
-const globRootOf = (cwd: string, root: string | undefined): string => root ?? cwd
-
-const globOptionsOf = (cwd: string, options?: GlobOptions): GlobOptions => {
-  if (options === undefined) {
-    return { root: cwd }
-  }
-  return { ...options, root: globRootOf(cwd, options.root) }
-}
+const globOptionsOf = (cwd: string, options?: GlobOptions): GlobOptions => ({ ...options, root: options?.root ?? cwd })
 
 const truncateLengthOf = (length?: number): number => length ?? 0
 
