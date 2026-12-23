@@ -1,6 +1,6 @@
 # @systemfsoftware/effect-memfs
 
-In-memory FileSystem for @effect/platform.
+In-memory FileSystem for Effect.
 
 ## Install
 
