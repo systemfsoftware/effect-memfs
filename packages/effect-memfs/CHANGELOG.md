@@ -1,5 +1,11 @@
 # @systemfsoftware/effect-memfs
 
+## 6.0.8-beta.0
+
+### Patch Changes
+
+- The README shows how to provide an in-memory `FileSystem` with `MemoryFileSystem.make`.
+
 ## 6.0.7
 
 ### Patch Changes
