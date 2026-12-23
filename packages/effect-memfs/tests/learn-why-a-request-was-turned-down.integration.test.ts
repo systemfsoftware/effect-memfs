@@ -155,8 +155,8 @@ const refusals: ReadonlyArray<Refusal> = [
   },
   {
     request: 'follow a note as though it were a shortcut',
-    outcome: 'the wrong kind of data',
-    reason: 'InvalidData',
+    outcome: 'a failure the platform does not name',
+    reason: 'Unknown',
     method: 'readLink',
     attempt: (fs) => Effect.asVoid(fs.readLink('/notes/hello.txt')),
   },
