@@ -1,5 +1,11 @@
 # @systemfsoftware/effect-memfs
 
+## 6.0.7
+
+### Patch Changes
+
+- Releases are versioned by pnpm from this version on. The published code is unchanged.
+
 ## 6.0.6
 
 ### Patch Changes
