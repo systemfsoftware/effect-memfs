@@ -194,7 +194,7 @@ const folderChanges: ReadonlyArray<Change> = [
   {
     change: 'searched for everything except its lists',
     attempt: (fs) => fs.writeFile('/notes/todo.md', encode('todo')),
-    look: (fs) => Effect.map(fs.glob('*', { root: '/notes', exclude: ['*.md'] }), listingOf),
+    look: (fs) => Effect.map(fs.glob(['*', '!*.md'], { root: '/notes' }), listingOf),
     seen: 'hello.txt',
   },
   {
@@ -206,7 +206,7 @@ const folderChanges: ReadonlyArray<Change> = [
   {
     change: 'searched from the top of the store for everything but its lists',
     attempt: (fs) => fs.writeFile('/notes/todo.md', encode('todo')),
-    look: (fs) => Effect.map(fs.glob('notes/*', { exclude: ['**/*.md'] }), listingOf),
+    look: (fs) => Effect.map(fs.glob(['notes/*', '!**/*.md']), listingOf),
     seen: 'notes/hello.txt',
   },
 ]
