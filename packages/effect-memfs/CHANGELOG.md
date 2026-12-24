@@ -1,5 +1,12 @@
 # @systemfsoftware/effect-memfs
 
+## 6.0.10
+
+### Patch Changes
+
+- The README says what `withCwd` changes: where relative starting files go and where `glob` searches. Later calls take
+  absolute paths.
+
 ## 6.0.9
 
 ### Patch Changes
