@@ -2,6 +2,10 @@
   dir: packages/effect-memfs
   intents:
     - readme-working-directory
+"@systemfsoftware/effect-memfs@6.0.11":
+  dir: packages/effect-memfs
+  intents:
+    - readme-empty-directory
 "@systemfsoftware/effect-memfs@6.0.7":
   dir: packages/effect-memfs
   intents:
