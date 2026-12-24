@@ -29,6 +29,9 @@ const program = Effect.gen(function*() {
 Effect.runPromise(program.pipe(Effect.provide(memory.layer))).then(console.log) // hello
 ```
 
+`MemoryFileSystem.make(files).withCwd('/home')` places starting files named without a leading slash under `/home`, and
+`glob` searches there by default. Later calls on the filesystem take absolute paths.
+
 ## Entry points
 
 - `@systemfsoftware/effect-memfs`
