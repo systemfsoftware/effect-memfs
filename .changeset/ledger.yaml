@@ -15,3 +15,7 @@
   intents:
     - glob-effect-4-2
     - readme-usage-example
+"@systemfsoftware/effect-memfs@6.0.8-beta.0":
+  dir: packages/effect-memfs
+  intents:
+    - readme-usage-example
