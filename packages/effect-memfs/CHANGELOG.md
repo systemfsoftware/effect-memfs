@@ -1,5 +1,20 @@
 # @systemfsoftware/effect-memfs
 
+## 6.0.10
+
+### Patch Changes
+
+- The README says what `withCwd` changes: where relative starting files go and where `glob` searches. Later calls take
+  absolute paths.
+
+## 6.0.9
+
+### Patch Changes
+
+- `readLink` on a path that is not a link now fails with reason `Unknown`, as Node's file system does, instead of `InvalidData`. This keeps `glob` working under `effect` 4.2.
+
+- The README shows how to provide an in-memory `FileSystem` with `MemoryFileSystem.make`.
+
 ## 6.0.8
 
 ### Patch Changes
