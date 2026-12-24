@@ -2,6 +2,10 @@
   dir: packages/effect-memfs
   intents:
     - readme-working-directory
+"@systemfsoftware/effect-memfs@6.0.11-beta.0":
+  dir: packages/effect-memfs
+  intents:
+    - readme-empty-directory
 "@systemfsoftware/effect-memfs@6.0.7":
   dir: packages/effect-memfs
   intents:
@@ -10,12 +14,12 @@
   dir: packages/effect-memfs
   intents:
     - package-description
+"@systemfsoftware/effect-memfs@6.0.8-beta.0":
+  dir: packages/effect-memfs
+  intents:
+    - readme-usage-example
 "@systemfsoftware/effect-memfs@6.0.9":
   dir: packages/effect-memfs
   intents:
     - glob-effect-4-2
-    - readme-usage-example
-"@systemfsoftware/effect-memfs@6.0.8-beta.0":
-  dir: packages/effect-memfs
-  intents:
     - readme-usage-example

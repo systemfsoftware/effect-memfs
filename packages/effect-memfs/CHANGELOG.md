@@ -1,5 +1,11 @@
 # @systemfsoftware/effect-memfs
 
+## 6.0.11-beta.0
+
+### Patch Changes
+
+- The README says that a `null` entry in `MemoryFileSystem.make` creates an empty directory.
+
 ## 6.0.10
 
 ### Patch Changes
