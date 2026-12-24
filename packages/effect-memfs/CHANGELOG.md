@@ -1,5 +1,11 @@
 # @systemfsoftware/effect-memfs
 
+## 6.0.8
+
+### Patch Changes
+
+- The package description names Effect, which provides `FileSystem`, instead of `@effect/platform`.
+
 ## 6.0.7
 
 ### Patch Changes

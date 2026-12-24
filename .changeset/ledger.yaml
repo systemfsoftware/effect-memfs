@@ -2,3 +2,7 @@
   dir: packages/effect-memfs
   intents:
     - pnpm-versioning
+"@systemfsoftware/effect-memfs@6.0.8":
+  dir: packages/effect-memfs
+  intents:
+    - package-description
