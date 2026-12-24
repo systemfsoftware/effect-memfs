@@ -13,7 +13,8 @@ does not install them, so one copy is shared with the rest of your project.
 
 ## Usage
 
-`MemoryFileSystem.make` takes the files the filesystem starts with; its `layer` provides `FileSystem`.
+`MemoryFileSystem.make` takes the files the filesystem starts with; its `layer` provides `FileSystem`. A string or
+`Uint8Array` is a file's content, and `null` creates an empty directory.
 
 ```ts
 import { MemoryFileSystem } from '@systemfsoftware/effect-memfs'
