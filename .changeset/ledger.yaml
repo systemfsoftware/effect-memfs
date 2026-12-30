@@ -19,3 +19,7 @@
   intents:
     - glob-effect-4-2
     - readme-usage-example
+"@systemfsoftware/effect-memfs@7.0.0":
+  dir: packages/effect-memfs
+  intents:
+    - require-node-26
