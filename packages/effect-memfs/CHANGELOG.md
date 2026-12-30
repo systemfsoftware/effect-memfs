@@ -1,5 +1,11 @@
 # @systemfsoftware/effect-memfs
 
+## 7.0.0
+
+### Major Changes
+
+- Require Node.js 26 or later. The package now declares `engines.node` as `>=26.0.0`, the line the workspace tests on.
+
 ## 6.0.11
 
 ### Patch Changes
