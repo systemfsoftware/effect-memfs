@@ -12,7 +12,9 @@ queue_rules:
           - approved-reviews-by = ryanleecode
       - 'commits[*].commit_message ~= (?ms)\A(?=.*^git-subtree-dir: \S+$)(?=.*^git-subtree-split: [0-9a-f]{40}$)'
       - -linear-history
-      - check-success = checks / check
+      - or: # a failed checks / static takes the pull request out; check-failure alone also matches a cancelled run
+          - -check-failure = checks / static
+          - check-cancelled = checks / static
     merge_conditions:
       - check-success = checks / check
 
@@ -25,7 +27,9 @@ queue_rules:
       - or:
           - check-success = harness / review-gate
           - approved-reviews-by = ryanleecode
-      - check-success = checks / check
+      - or: # a failed checks / static takes the pull request out; check-failure alone also matches a cancelled run
+          - -check-failure = checks / static
+          - check-cancelled = checks / static
     merge_conditions:
       - check-success = checks / check
 
@@ -42,6 +46,8 @@ queue_rules:
       # Removals stay exempt so a prefix can be dropped.
       - "-added-files ~= ^repos/constitution/"
       - "-modified-files ~= ^repos/constitution/"
-      - check-success = checks / check
+      - or: # a failed checks / static takes the pull request out; check-failure alone also matches a cancelled run
+          - -check-failure = checks / static
+          - check-cancelled = checks / static
     merge_conditions:
       - check-success = checks / check
